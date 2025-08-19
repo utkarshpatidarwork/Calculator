@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <div class="app">
+    <header>
+      <h1>Scientific Calculator</h1>
+      <div class="toggles">
+        <label class="switch">
+          <input type="checkbox" id="degToggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span id="degLabel">Degrees</span>
+
+        <button id="themeBtn" title="Toggle Light/Dark">🌓</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="calc">
+        <input id="display" class="display" type="text" readonly />
+
+        <div class="row science">
+          <button data-insert="s(" class="deg-btn" data-deg="sind(" data-rad="sin(">sin</button>
+          <button data-insert="c(" class="deg-btn" data-deg="cosd(" data-rad="cos(">cos</button>
+          <button data-insert="t(" class="deg-btn" data-deg="tand(" data-rad="tan(">tan</button>
+          <button data-insert="asin(" class="inv-btn" data-deg="asind(" data-rad="asin(">asin</button>
+          <button data-insert="acos(" class="inv-btn" data-deg="acosd(" data-rad="acos(">acos</button>
+          <button data-insert="atan(" class="inv-btn" data-deg="atand(" data-rad="atan(">atan</button>
+          <button data-insert="log(" title="Log base e by default; use log(x, base)">log</button>
+          <button data-insert="log10(">log10</button>
+          <button data-insert="sqrt(">√</button>
+          <button data-insert="factorial(">n!</button>
+          <button data-insert="^">^</button>
+          <button data-insert="%">%</button>
+          <button data-insert="pi">π</button>
+          <button data-insert="e">e</button>
+        </div>
+
+        <div class="row">
+          <button data-action="clear">C</button>
+          <button data-action="backspace">⌫</button>
+          <button data-insert="(">(</button>
+          <button data-insert=")">)</button>
+        </div>
+
+        <div class="row">
+          <button data-insert="7">7</button>
+          <button data-insert="8">8</button>
+          <button data-insert="9">9</button>
+          <button data-insert="/">÷</button>
+        </div>
+
+        <div class="row">
+          <button data-insert="4">4</button>
+          <button data-insert="5">5</button>
+          <button data-insert="6">6</button>
+          <button data-insert="*">×</button>
+        </div>
+
+        <div class="row">
+          <button data-insert="1">1</button>
+          <button data-insert="2">2</button>
+          <button data-insert="3">3</button>
+          <button data-insert="-">−</button>
+        </div>
+
+        <div class="row">
+          <button data-insert="0">0</button>
+          <button data-insert=".">.</button>
+          <button class="equals" data-action="equals">=</button>
+          <button data-insert="+">+</button>
+        </div>
+
+        <div class="row memory">
+          <button data-action="mc">MC</button>
+          <button data-action="mr">MR</button>
+          <button data-action="mplus">M+</button>
+          <button data-action="mminus">M−</button>
+        </div>
+      </section>
+
+      <aside class="history">
+        <div class="history-header">
+          <h2>History</h2>
+          <button id="clearHistory">Clear</button>
+        </div>
+        <ul id="historyList"></ul>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Mode: <span id="modeLabel">Degrees</span> • Keyboard: numbers/operators/Enter/Backspace supported</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
